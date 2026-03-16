@@ -48,8 +48,8 @@ class OllaBot(commands.Bot):
             )
 
     async def on_ready(self) -> None:
-        """Fired when the bot has connected to Discord."""
-        log.info("Logged in as %s (ID: %s)", self.user, self.user.id if self.user else "?")
+        if self.user:
+            log.info("Logged in as %s (ID: %s)", self.user, self.user.id)
         log.info("Connected to %d guild(s)", len(self.guilds))
 
     async def on_command_error(
@@ -71,11 +71,6 @@ class OllaBot(commands.Bot):
 def build_error_embed(title: str, description: str) -> discord.Embed:
     """Create a red error embed."""
     return discord.Embed(title=title, description=description, color=discord.Color.red())
-
-
-def build_success_embed(title: str, description: str) -> discord.Embed:
-    """Create a green success embed."""
-    return discord.Embed(title=title, description=description, color=discord.Color.green())
 
 
 def build_info_embed(title: str, description: str) -> discord.Embed:

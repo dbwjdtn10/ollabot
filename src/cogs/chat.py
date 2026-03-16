@@ -80,10 +80,10 @@ class ChatCog(commands.Cog, name="Chat"):
                 ),
             )
             return
-        except Exception as exc:
+        except Exception:
             log.exception("Unexpected error during chat")
             await interaction.followup.send(
-                embed=build_error_embed("Error", f"An unexpected error occurred: {exc}"),
+                embed=build_error_embed("Error", "An unexpected error occurred. Check the bot logs for details."),
             )
             return
 
@@ -128,10 +128,10 @@ class ChatCog(commands.Cog, name="Chat"):
                 ),
             )
             return
-        except Exception as exc:
+        except Exception:
             log.exception("Unexpected error during ask")
             await interaction.followup.send(
-                embed=build_error_embed("Error", f"An unexpected error occurred: {exc}"),
+                embed=build_error_embed("Error", "An unexpected error occurred. Check the bot logs for details."),
             )
             return
 
@@ -202,10 +202,10 @@ class ChatCog(commands.Cog, name="Chat"):
                 ),
             )
             return
-        except Exception as exc:
+        except Exception:
             log.exception("Unexpected error during summarize")
             await interaction.followup.send(
-                embed=build_error_embed("Error", f"An unexpected error occurred: {exc}"),
+                embed=build_error_embed("Error", "An unexpected error occurred. Check the bot logs for details."),
             )
             return
 

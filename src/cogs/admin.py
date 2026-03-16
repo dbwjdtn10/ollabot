@@ -1,4 +1,5 @@
 import logging
+import os
 import platform
 import time
 from typing import TYPE_CHECKING
@@ -6,8 +7,6 @@ from typing import TYPE_CHECKING
 import discord
 from discord import app_commands
 from discord.ext import commands
-
-from src.bot import build_error_embed
 
 if TYPE_CHECKING:
     from src.bot import OllaBot
@@ -43,7 +42,6 @@ class AdminCog(commands.Cog, name="Admin"):
 
         # Memory usage (process RSS)
         try:
-            import os
             import psutil  # type: ignore[import-untyped]
 
             process = psutil.Process(os.getpid())

@@ -38,10 +38,10 @@ class ModelsCog(commands.Cog, name="Models"):
                 ),
             )
             return
-        except Exception as exc:
+        except Exception:
             log.exception("Error listing models")
             await interaction.followup.send(
-                embed=build_error_embed("Error", f"An unexpected error occurred: {exc}"),
+                embed=build_error_embed("Error", "An unexpected error occurred. Check the bot logs for details."),
             )
             return
 
@@ -92,10 +92,10 @@ class ModelsCog(commands.Cog, name="Models"):
                 ),
             )
             return
-        except Exception as exc:
-            log.exception("Error listing models")
+        except Exception:
+            log.exception("Error listing models for model switch")
             await interaction.followup.send(
-                embed=build_error_embed("Error", f"An unexpected error occurred: {exc}"),
+                embed=build_error_embed("Error", "An unexpected error occurred. Check the bot logs for details."),
             )
             return
 
@@ -140,10 +140,10 @@ class ModelsCog(commands.Cog, name="Models"):
                 ),
             )
             return
-        except Exception as exc:
+        except Exception:
             log.exception("Error getting model info")
             await interaction.followup.send(
-                embed=build_error_embed("Error", f"An unexpected error occurred: {exc}"),
+                embed=build_error_embed("Error", "An unexpected error occurred. Check the bot logs for details."),
             )
             return
 

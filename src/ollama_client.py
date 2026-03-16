@@ -1,5 +1,6 @@
-import aiohttp
 from typing import Any
+
+import aiohttp
 
 
 class OllamaClient:
@@ -27,7 +28,7 @@ class OllamaClient:
             session = await self._get_session()
             async with session.get(self.base_url, timeout=aiohttp.ClientTimeout(total=5)) as resp:
                 return resp.status == 200
-        except (aiohttp.ClientError, OSError):
+        except (aiohttp.ClientError, OSError, TimeoutError):
             return False
 
     async def list_models(self) -> list[dict[str, Any]]:
@@ -46,20 +47,7 @@ class OllamaClient:
         model: str,
         messages: list[dict[str, str]],
     ) -> str:
-        """Send a chat request (non-streaming) and return the assistant reply.
-
-        Parameters
-        ----------
-        model:
-            Name of the Ollama model to use.
-        messages:
-            List of message dicts with 'role' and 'content' keys.
-
-        Returns
-        -------
-        str
-            The assistant's response text.
-        """
+        """Send a chat request (non-streaming) and return the assistant reply."""
         session = await self._get_session()
         payload = {
             "model": model,
@@ -76,20 +64,7 @@ class OllamaClient:
             return data.get("message", {}).get("content", "")
 
     async def generate(self, model: str, prompt: str) -> str:
-        """Send a generate request (non-streaming) and return the response.
-
-        Parameters
-        ----------
-        model:
-            Name of the Ollama model to use.
-        prompt:
-            The prompt string.
-
-        Returns
-        -------
-        str
-            The generated text.
-        """
+        """Send a generate request (non-streaming) and return the response."""
         session = await self._get_session()
         payload = {
             "model": model,
@@ -106,18 +81,7 @@ class OllamaClient:
             return data.get("response", "")
 
     async def show_model(self, name: str) -> dict[str, Any]:
-        """Get detailed information about a specific model.
-
-        Parameters
-        ----------
-        name:
-            The model name.
-
-        Returns
-        -------
-        dict
-            Model details from the /api/show endpoint.
-        """
+        """Get detailed information about a specific model."""
         session = await self._get_session()
         payload = {"name": name}
         async with session.post(
